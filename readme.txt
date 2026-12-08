@@ -22,7 +22,7 @@ This is an add-on for Snow Monkey Forms. When a visitor enters a 7-digit postal 
 
 = How to use =
 
-In the Snow Monkey Forms editor, add the following CSS classes to the controls (the "Additional CSS class(es)" field):
+In the Snow Monkey Forms editor, add the following CSS classes to the controls (the "class" field in the block sidebar, separated by spaces):
 
 * Postal code: `ybsmf-postal`
 * Prefecture: `ybsmf-region`
