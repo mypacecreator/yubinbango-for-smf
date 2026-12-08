@@ -188,21 +188,27 @@
 	 * Fill one field.
 	 *
 	 * Existing input is kept unless overwriting is enabled. A value filled by
-	 * this script earlier is replaced, and anything the visitor typed after it
-	 * (for example a street number in a combined address field) is preserved.
+	 * this script earlier is replaced. For free text fields, anything the
+	 * visitor typed after it (for example a street number in a combined
+	 * address field) is preserved. Other fields (select boxes, prefecture
+	 * codes) are compared exactly, because a different value that merely
+	 * starts with the old one (1 and 13) is not an appended suffix.
 	 *
-	 * @param {WeakMap}     filled Values filled earlier, per field.
-	 * @param {HTMLElement} field  Field.
-	 * @param {string}      value  New value.
+	 * @param {WeakMap}     filled      Values filled earlier, per field.
+	 * @param {HTMLElement} field       Field.
+	 * @param {string}      value       New value.
+	 * @param {boolean}     keepSuffix  Whether to preserve text typed after the filled value.
 	 */
-	function fill( filled, field, value ) {
+	function fill( filled, field, value, keepSuffix ) {
 		var current = field.value;
 		var last = filled.get( field );
 		var next = value;
 
 		if ( current ) {
-			if ( last && 0 === current.indexOf( last ) ) {
+			if ( last && keepSuffix && 0 === current.indexOf( last ) ) {
 				next = value + current.slice( last.length );
+			} else if ( last && current === last ) {
+				next = value;
 			} else if ( ! config.overwrite ) {
 				return;
 			}
@@ -233,7 +239,7 @@
 			[ CLASSES.street, cleanStreet( row[ 2 ] ) ],
 			[ CLASSES.extended, row[ 3 ] || '' ],
 		];
-		var fields = new Map(); // Control => values, in class order.
+		var fields = new Map(); // Control => { values, text }, in class order.
 
 		parts.forEach( function ( part ) {
 			form.querySelectorAll( '.' + part[ 0 ] ).forEach( function ( el ) {
@@ -242,14 +248,18 @@
 					return;
 				}
 				if ( ! fields.has( control ) ) {
-					fields.set( control, [] );
+					fields.set( control, { values: [], text: false } );
 				}
-				fields.get( control ).push( part[ 1 ] );
+				var entry = fields.get( control );
+				entry.values.push( part[ 1 ] );
+				// A region ID alone is not free text.
+				entry.text = entry.text || CLASSES.regionId !== part[ 0 ];
 			} );
 		} );
 
-		fields.forEach( function ( values, control ) {
-			var value = values.join( '' );
+		fields.forEach( function ( entry, control ) {
+			var value = entry.values.join( '' );
+			var keepSuffix = entry.text && 'SELECT' !== control.tagName;
 			if ( 'SELECT' === control.tagName ) {
 				// A select can only hold the prefecture.
 				value = findOptionValue( control, code, name );
@@ -257,7 +267,7 @@
 					return;
 				}
 			}
-			fill( filled, control, value );
+			fill( filled, control, value, keepSuffix );
 		} );
 	}
 
