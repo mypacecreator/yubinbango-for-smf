@@ -66,6 +66,10 @@ If you set the `ybsmf_data_source` filter to `github`, the visitor's browser loa
 
 Not by default. Everything is served from your own site.
 
+= What happens when postal codes change (for example, municipal mergers)? =
+
+The bundled data is a snapshot, so changes are not applied automatically. Until the data is updated, a renamed town may be filled in with its old name, and a newly created postal code shows "No matching address was found." (the form can still be submitted). Update the plugin when a release with updated data is available, switch the data source to `github` with the `ybsmf_data_source` filter to always use the latest upstream data, or rebuild the data yourself with `bin/build-data.php` from the GitHub repository (the script is not included in the distributed plugin package). Changes that have not yet reached the upstream YubinBango data (updated roughly monthly) are not applied by any of these methods.
+
 = The address is not filled in. =
 
 Check that the CSS classes are set on the controls, and that the postal code exists in the bundled data. The data is updated with plugin releases.
