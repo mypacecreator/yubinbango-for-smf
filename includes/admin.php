@@ -152,7 +152,7 @@ function ybsmf_render_admin_page() {
 
 		<p><?php esc_html_e( 'The plugin ships with a snapshot of the postal code data. Changes such as municipal mergers are not reflected until the data is updated. You can fetch the latest data from the YubinBango project here.', 'yubinbango-for-smf' ); ?></p>
 		<p>
-			<?php esc_html_e( 'When you press the button, this server downloads the data once from GitHub (github.com). No postal codes, visitor information or site information are sent. Nothing is downloaded at any other time.', 'yubinbango-for-smf' ); ?>
+			<?php esc_html_e( 'When you press the button, this server downloads the data once from GitHub (github.com). No postal codes, visitor information or site URL are sent. Nothing is downloaded at any other time.', 'yubinbango-for-smf' ); ?>
 		</p>
 
 		<table class="widefat striped" style="max-width: 720px;">
