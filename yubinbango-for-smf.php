@@ -9,6 +9,7 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       yubinbango-for-smf
+ * Domain Path:       /languages
  *
  * @package yubinbango-for-smf
  */
@@ -24,6 +25,17 @@ define( 'YBSMF_URL', plugin_dir_url( __FILE__ ) );
  * Base URL of the YubinBango data on GitHub (used only when the data source is "github").
  */
 define( 'YBSMF_GITHUB_DATA_URL', 'https://yubinbango.github.io/yubinbango-data/data/' );
+
+/**
+ * Load the bundled translations.
+ *
+ * Translations delivered from translate.wordpress.org take precedence over
+ * the bundled files.
+ */
+function ybsmf_load_textdomain() {
+	load_plugin_textdomain( 'yubinbango-for-smf', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+}
+add_action( 'init', 'ybsmf_load_textdomain' );
 
 /**
  * Enqueue assets when a Snow Monkey Forms form is rendered.
@@ -103,9 +115,22 @@ function ybsmf_get_script_config() {
 		 * @param bool $strip Default true.
 		 */
 		'stripNotes' => (bool) apply_filters( 'ybsmf_strip_notes', true ),
-		'strings'    => array(
-			'notFound' => __( 'No matching address was found.', 'yubinbango-for-smf' ),
-			'error'    => __( 'Could not look up the address. Please enter it manually.', 'yubinbango-for-smf' ),
+		/**
+		 * Filters the messages shown below the postal code field.
+		 *
+		 * @param array $messages {
+		 *     Messages.
+		 *
+		 *     @type string $notFound Shown when no address matches the postal code.
+		 *     @type string $error    Shown when the lookup fails.
+		 * }
+		 */
+		'strings'    => apply_filters(
+			'ybsmf_messages',
+			array(
+				'notFound' => __( 'No matching address was found.', 'yubinbango-for-smf' ),
+				'error'    => __( 'Could not look up the address. Please enter it manually.', 'yubinbango-for-smf' ),
+			)
 		),
 	);
 }

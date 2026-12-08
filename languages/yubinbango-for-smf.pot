@@ -1,0 +1,22 @@
+# Copyright (C) 2026 mypacecreator
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: YubinBango for Snow Monkey Forms 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yubinbango-for-smf\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-08T00:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Domain: yubinbango-for-smf\n"
+
+#: yubinbango-for-smf.php:131
+msgid "No matching address was found."
+msgstr ""
+
+#: yubinbango-for-smf.php:132
+msgid "Could not look up the address. Please enter it manually."
+msgstr ""

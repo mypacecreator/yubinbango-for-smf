@@ -19,10 +19,11 @@ This is an add-on for Snow Monkey Forms. When a visitor enters a 7-digit postal 
 * Works with text inputs and select boxes for the prefecture.
 * Loads its script and style only on pages that contain a Snow Monkey Forms form.
 * Never blocks form submission, even when a lookup fails.
+* Messages are translatable. A Japanese translation is included.
 
 = How to use =
 
-In the Snow Monkey Forms editor, add the following CSS classes to the controls (the "Additional CSS class(es)" field):
+In the Snow Monkey Forms editor, add the following CSS classes to the controls (the "class" field in the block sidebar, separated by spaces):
 
 * Postal code: `ybsmf-postal`
 * Prefecture: `ybsmf-region`
@@ -40,6 +41,7 @@ If the visitor types more text after an automatically filled value (for example 
 * `ybsmf_data_source`: `bundled` (default) or `github`.
 * `ybsmf_overwrite`: set to `true` to overwrite values the visitor has already entered. Default `false`.
 * `ybsmf_strip_notes`: set to `false` to keep parenthesized notes in the town name. Default `true`.
+* `ybsmf_messages`: filters the messages shown below the postal code field (`notFound` and `error`).
 
 = Third party services =
 
