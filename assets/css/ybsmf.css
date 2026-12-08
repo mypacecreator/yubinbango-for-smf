@@ -1,0 +1,16 @@
+.ybsmf-message {
+	--ybsmf-message-color: inherit;
+	--ybsmf-message-error-color: #d63638;
+	--ybsmf-message-font-size: 0.875em;
+	margin: 0.5em 0 0;
+	color: var(--ybsmf-message-color);
+	font-size: var(--ybsmf-message-font-size);
+}
+
+.ybsmf-message:empty {
+	display: none;
+}
+
+.ybsmf-message--error {
+	color: var(--ybsmf-message-error-color);
+}
