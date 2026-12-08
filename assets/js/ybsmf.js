@@ -294,6 +294,34 @@
 		}
 	}
 
+	/**
+	 * Forget the search state when a form is reset. A native reset clears the
+	 * controls without firing input/change, so the same postal code could not
+	 * be searched again otherwise.
+	 *
+	 * @param {Event} event Reset event.
+	 */
+	function onReset( event ) {
+		var form = event.target;
+		if ( ! form || ! form.querySelectorAll ) {
+			return;
+		}
+		form.querySelectorAll( '.' + CLASSES.postal ).forEach( function ( el ) {
+			var postal = /^INPUT$/.test( el.tagName ) ? el : el.querySelector( 'input' );
+			if ( ! postal ) {
+				return;
+			}
+			var previous = state.get( postal );
+			if ( previous ) {
+				previous.token++; // Discard a search still in flight.
+			}
+			state.set( postal, { searched: '', token: 0, filled: {} } );
+			showMessage( postal, '' );
+		} );
+	}
+
+	document.addEventListener( 'reset', onReset );
+
 	[ 'input', 'change', 'keyup' ].forEach( function ( type ) {
 		document.addEventListener( type, onEvent );
 	} );
