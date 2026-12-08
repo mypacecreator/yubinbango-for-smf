@@ -28,6 +28,12 @@ In the Snow Monkey Forms editor, add the following CSS classes to the controls (
 * Prefecture: `ybsmf-region`
 * City: `ybsmf-locality`
 * Town: `ybsmf-street`
+* Rest of the address (offices with their own postal code): `ybsmf-extended`
+* Prefecture code (1-47): `ybsmf-region-id`
+
+Like yubinbango.js, you can put several classes on one control. The values are joined in the order prefecture, city, town, rest of the address. For a single full-address field, use `ybsmf-region ybsmf-locality ybsmf-street ybsmf-extended`. A select box only receives the prefecture.
+
+If the visitor types more text after an automatically filled value (for example a street number), that text is kept when the postal code is changed.
 
 = Filters =
 
