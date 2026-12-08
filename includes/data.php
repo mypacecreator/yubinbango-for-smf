@@ -101,17 +101,47 @@ function ybsmf_get_active_data() {
 }
 
 /**
+ * Take the lock that keeps updates and resets from running at the same time.
+ *
+ * The lock expires by itself (longer than the longest download) in case a request dies.
+ *
+ * @return bool Whether the lock was taken.
+ */
+function ybsmf_acquire_lock() {
+	if ( get_transient( 'ybsmf_updating' ) ) {
+		return false;
+	}
+	set_transient( 'ybsmf_updating', 1, 10 * MINUTE_IN_SECONDS );
+	return true;
+}
+
+/**
+ * Release the lock.
+ */
+function ybsmf_release_lock() {
+	delete_transient( 'ybsmf_updating' );
+}
+
+/**
+ * Error returned when another update or reset is running.
+ *
+ * @return WP_Error
+ */
+function ybsmf_busy_error() {
+	return new WP_Error( 'ybsmf_busy', __( 'An update is already in progress. Please try again in a few minutes.', 'yubinbango-for-smf' ) );
+}
+
+/**
  * Fetch the latest data from upstream and store it in the uploads directory.
  *
  * @return array|WP_Error { 'status' => 'updated'|'current', 'meta' => array } or an error.
  */
 function ybsmf_update_data() {
-	if ( get_transient( 'ybsmf_updating' ) ) {
-		return new WP_Error( 'ybsmf_busy', __( 'An update is already in progress. Please try again in a few minutes.', 'yubinbango-for-smf' ) );
+	if ( ! ybsmf_acquire_lock() ) {
+		return ybsmf_busy_error();
 	}
-	set_transient( 'ybsmf_updating', 1, 5 * MINUTE_IN_SECONDS );
 	$result = ybsmf_run_update();
-	delete_transient( 'ybsmf_updating' );
+	ybsmf_release_lock();
 	return $result;
 }
 
@@ -289,9 +319,18 @@ function ybsmf_download_and_store( $zip, $work, $paths ) {
 
 /**
  * Delete the downloaded data and go back to the bundled data.
+ *
+ * Refused while an update is running, so that the update cannot bring the
+ * downloaded data back after the reset.
+ *
+ * @return true|WP_Error
  */
 function ybsmf_reset_data() {
 	global $wp_filesystem;
+
+	if ( ! ybsmf_acquire_lock() ) {
+		return ybsmf_busy_error();
+	}
 
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 
@@ -300,4 +339,7 @@ function ybsmf_reset_data() {
 	if ( $paths && WP_Filesystem() ) {
 		$wp_filesystem->delete( $paths['base_dir'], true );
 	}
+
+	ybsmf_release_lock();
+	return true;
 }

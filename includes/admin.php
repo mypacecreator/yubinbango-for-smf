@@ -91,8 +91,12 @@ function ybsmf_handle_reset() {
 	}
 	check_admin_referer( 'ybsmf_reset_data' );
 
-	ybsmf_reset_data();
-	ybsmf_set_notice( 'success', __( 'Switched back to the bundled data.', 'yubinbango-for-smf' ) );
+	$result = ybsmf_reset_data();
+	if ( is_wp_error( $result ) ) {
+		ybsmf_set_notice( 'error', $result->get_error_message() );
+	} else {
+		ybsmf_set_notice( 'success', __( 'Switched back to the bundled data.', 'yubinbango-for-smf' ) );
+	}
 	wp_safe_redirect( ybsmf_admin_page_url() );
 	exit;
 }
