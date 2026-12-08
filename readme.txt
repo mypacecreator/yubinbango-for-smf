@@ -42,7 +42,10 @@ If the visitor types more text after an automatically filled value (for example 
 * `ybsmf_overwrite`: set to `true` to overwrite values the visitor has already entered. Default `false`.
 * `ybsmf_strip_notes`: set to `false` to keep parenthesized notes in the town name. Default `true`.
 * `ybsmf_messages`: filters the messages shown below the postal code field (`notFound` and `error`).
-* `ybsmf_upstream_zip_url`: filters the URL of the archive downloaded by the "Fetch the latest data" button (for example, to use a mirror).
+
+= Constants =
+
+* `YBSMF_UPSTREAM_ZIP_URL`: define this in `wp-config.php` to change the archive downloaded by the "Fetch the latest data" button (for example, to use a mirror or an archive of a specific commit). The archive must have the layout `<folder>/data/NNN.js`. The default is the `gh-pages` archive of the `yubinbango-data` repository on GitHub.
 
 = Third party services =
 

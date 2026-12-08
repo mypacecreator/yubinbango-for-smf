@@ -11,8 +11,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Archive of the upstream data (the default branch of yubinbango-data).
+ *
+ * Define this constant in wp-config.php to download from somewhere else, for
+ * example a mirror or an archive of a specific commit. The archive must have
+ * the same layout: <folder>/data/NNN.js.
  */
-define( 'YBSMF_UPSTREAM_ZIP_URL', 'https://github.com/yubinbango/yubinbango-data/archive/refs/heads/gh-pages.zip' );
+if ( ! defined( 'YBSMF_UPSTREAM_ZIP_URL' ) ) {
+	define( 'YBSMF_UPSTREAM_ZIP_URL', 'https://github.com/yubinbango/yubinbango-data/archive/refs/heads/gh-pages.zip' );
+}
 
 /**
  * Option that holds the information of the downloaded data.
@@ -192,12 +198,7 @@ function ybsmf_run_update() {
 function ybsmf_download_and_store( $zip, $work, $paths ) {
 	global $wp_filesystem;
 
-	/**
-	 * Filters the URL of the upstream data archive.
-	 *
-	 * @param string $url Archive URL.
-	 */
-	$url = apply_filters( 'ybsmf_upstream_zip_url', YBSMF_UPSTREAM_ZIP_URL );
+	$url = YBSMF_UPSTREAM_ZIP_URL;
 
 	// A generic user agent keeps the site URL out of the request.
 	$response = wp_safe_remote_get(
