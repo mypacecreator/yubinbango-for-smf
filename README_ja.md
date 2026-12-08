@@ -133,9 +133,9 @@ Snow Monkey Forms のブロックで入力欄(テキスト、セレクトなど)
 
 ### エラーのとき
 
-- 該当する郵便番号がない場合: 郵便番号欄の下に「No matching address was found.」を表示します。
-- 通信に失敗した場合: 「Could not look up the address. Please enter it manually.」を表示します。
-- 現在、メッセージの文言は英語です(日本語の翻訳ファイルは、まだ同梱していません)。
+- 該当する郵便番号がない場合: 郵便番号欄の下に「該当する住所が見つかりません。」を表示します。
+- 通信に失敗した場合: 「住所を取得できませんでした。お手数ですが、手入力してください。」を表示します。
+- サイトの言語が日本語のときは日本語で、それ以外のときは英語で表示されます。文言は、`ybsmf_messages` フィルターで書き換えられます。
 - どちらの場合も、**フォームの送信は止まりません**。
 - メッセージ欄は `aria-live` 付きで、スクリーンリーダーにも通知されます。
 
@@ -162,6 +162,15 @@ add_filter(
 		return 'github';
 	}
 );
+
+// メッセージの文言を書き換える。
+add_filter(
+	'ybsmf_messages',
+	function ( $messages ) {
+		$messages['notFound'] = '該当する住所がありません。番号をご確認ください。';
+		return $messages;
+	}
+);
 ```
 
 | フィルター | 値 | 既定 | 内容 |
@@ -169,6 +178,7 @@ add_filter(
 | `ybsmf_data_source` | `'bundled'` / `'github'` | `'bundled'` | 郵便番号データの読み込み元 |
 | `ybsmf_overwrite` | `true` / `false` | `false` | 自分で入力した値を上書きするか |
 | `ybsmf_strip_notes` | `true` / `false` | `true` | 町域の括弧書きの注記を除くか |
+| `ybsmf_messages` | 配列(`notFound`、`error`) | 翻訳された文言 | 郵便番号欄の下に出すメッセージ |
 
 見た目は、CSS の変数で調整できます(メッセージの色・文字サイズ)。
 
@@ -233,6 +243,7 @@ php bin/build-data.php /path/to/yubinbango-data/data
 | 対象フォーム | Snow Monkey Forms のみ | まずは 1 つに絞る。ほかのフォームは将来の拡張 |
 | フィールドの指定 | **CSS クラス**を付ける方式 | 設定画面が不要で、軽い。Snow Monkey Forms のブロックに直接書ける |
 | クラス名の接頭辞 | `ybsmf-` | 短く、プラグイン名(`yubinbango-for-smf`)と対応しているため(「zip2addr-」は分かりづらいので採用しなかった) |
+| メッセージの言語 | コード内は英語を原文にし、日本語は**翻訳ファイルを同梱** | 公式リポジトリは英語の原文が前提。承認前(GitHub 配布)でも日本語で表示するため。承認後は、公式の翻訳サイト(translate.wordpress.org)にも日本語を投稿する |
 | ライセンス | GPL-2.0-or-later | WordPress のライセンスに合わせる(公式ディレクトリへの申請も視野に入れている) |
 | 作り方 | WordPress の README 形式とコーディング規約に沿う | 将来、公式リポジトリへ申請できるようにするため |
 
@@ -265,7 +276,6 @@ php bin/build-data.php /path/to/yubinbango-data/data
 - **住所の次の欄へのフォーカス移動**: 対応していません。
 - **Snow Monkey Forms 以外のフォーム**(Contact Form 7 など): 対応していません。
 - **海外の郵便番号**: 対応していません。
-- **メッセージの日本語化**: エラーメッセージは英語のままです。
 - **実機での確認**: Snow Monkey Forms 上での、確認画面から戻る・エラー再表示・スマートフォンでの入力は、これから確認します。
 
 ## 開発者向け情報
@@ -276,6 +286,7 @@ php bin/build-data.php /path/to/yubinbango-data/data
 yubinbango-for-smf.php      プラグイン本体(フォームの描画時にアセットを読み込む)
 assets/js/ybsmf.js          住所の自動入力(依存ライブラリなし)
 assets/css/ybsmf.css        メッセージ表示のスタイル
+languages/                  翻訳ファイル(.pot / 日本語の .po・.mo)
 data/*.json                 郵便番号データ(上 3 桁ごと)
 bin/build-data.php          データの変換スクリプト(YubinBango のデータ → JSON)
 readme.txt                  WordPress.org 向けの英語の説明
@@ -283,6 +294,17 @@ README_ja.md                この文書(利用者向けの日本語の説明)
 third-party-licenses.txt    第三者のライセンス表記
 phpcs.xml.dist              WordPress Coding Standards の設定
 ```
+
+### 翻訳ファイルの更新
+
+文言を変えたときは、`languages/yubinbango-for-smf.pot` と `languages/yubinbango-for-smf-ja.po` を更新し、`.mo` を作り直します。
+
+```bash
+wp i18n make-pot . languages/yubinbango-for-smf.pot
+wp i18n make-mo languages
+```
+
+公式リポジトリに公開したあとは、公式の翻訳が優先されます。申請の直前には、`load_plugin_textdomain()` の扱い(同梱の翻訳ファイルを残すか)を、Plugin Check で確認します。
 
 ### コーディング規約のチェック
 
