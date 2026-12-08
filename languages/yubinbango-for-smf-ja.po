@@ -7,7 +7,6 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T00:00:00+00:00\n"
 "PO-Revision-Date: 2026-12-08T00:00:00+00:00\n"
 "Last-Translator: mypacecreator\n"
 "Language-Team: Japanese\n"
@@ -15,10 +14,147 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Domain: yubinbango-for-smf\n"
 
-#: yubinbango-for-smf.php:131
+#. Plugin Name of the plugin
+#: yubinbango-for-smf.php:3
+msgid "YubinBango for Snow Monkey Forms"
+msgstr ""
+
+#. Description of the plugin
+#: yubinbango-for-smf.php:4
+msgid "Adds postal code to address auto-completion to Snow Monkey Forms, using YubinBango data."
+msgstr "Snow Monkey Forms に、郵便番号から住所を自動入力する機能を追加します。YubinBango のデータを使用します。"
+
+#. Author of the plugin
+#: yubinbango-for-smf.php:8
+msgid "mypacecreator"
+msgstr ""
+
+#: includes/admin.php:19
+#: includes/admin.php:20
+#: includes/admin.php:147
+msgid "YubinBango Data"
+msgstr "YubinBango データ"
+
+#: includes/admin.php:59
+#: includes/admin.php:90
+msgid "You do not have permission to do this."
+msgstr "この操作を行う権限がありません。"
+
+#. translators: %s: date (YYYY-MM-DD).
+#: includes/admin.php:68
+#, php-format
+msgid "The data is already up to date (upstream: %s)."
+msgstr "データはすでに最新です(上流の更新日: %s)。"
+
+#. translators: 1: date (YYYY-MM-DD), 2: number of records.
+#: includes/admin.php:74
+#, php-format
+msgid "Updated the postal code data (upstream: %1$s, %2$s records)."
+msgstr "郵便番号データを更新しました(上流の更新日: %1$s、%2$s 件)。"
+
+#: includes/admin.php:95
+msgid "Switched back to the bundled data."
+msgstr "同梱データに戻しました。"
+
+#: includes/admin.php:110
+msgid "Not downloaded"
+msgstr "取得していません"
+
+#. translators: 1: date (YYYY-MM-DD), 2: number of records.
+#: includes/admin.php:114
+#, php-format
+msgid "Upstream date: %1$s, %2$s records"
+msgstr "上流の更新日: %1$s、%2$s 件"
+
+#. translators: %s: date and time (UTC).
+#: includes/admin.php:122
+#, php-format
+msgid "Downloaded on: %s (UTC)"
+msgstr "取得日時: %s(UTC)"
+
+#: includes/admin.php:153
+msgid "The plugin ships with a snapshot of the postal code data. Changes such as municipal mergers are not reflected until the data is updated. You can fetch the latest data from the YubinBango project here."
+msgstr "このプラグインには、郵便番号データの「ある時点の写し」が同梱されています。市町村合併などの変更は、データを更新するまで反映されません。ここで、YubinBango プロジェクトの最新データを取得できます。"
+
+#: includes/admin.php:155
+msgid "When you press the button, this server downloads the data once from GitHub (github.com). No postal codes, visitor information or site URL are sent. Nothing is downloaded at any other time."
+msgstr "ボタンを押すと、このサーバーが GitHub(github.com)からデータを 1 回ダウンロードします。郵便番号、閲覧者の情報、サイトの URL は送られません。それ以外のときに、ダウンロードは行われません。"
+
+#: includes/admin.php:161
+#: includes/admin.php:166
+msgid "Bundled data"
+msgstr "同梱データ"
+
+#: includes/admin.php:162
+#: includes/admin.php:166
+msgid "Downloaded data"
+msgstr "取得済みデータ"
+
+#: includes/admin.php:165
+msgid "Data in use"
+msgstr "使用中のデータ"
+
+#: includes/admin.php:174
+msgid "Fetch the latest data"
+msgstr "最新データを取得"
+
+#: includes/admin.php:181
+msgid "Switch back to the bundled data"
+msgstr "同梱データに戻す"
+
+#: includes/data.php:110
+msgid "An update is already in progress. Please try again in a few minutes."
+msgstr "更新はすでに実行中です。数分後にもう一度お試しください。"
+
+#: includes/data.php:136
+#: includes/data.php:142
+#: includes/data.php:237
+msgid "Could not prepare the file system. The uploads folder may not be writable, or the server may require FTP credentials."
+msgstr "ファイルシステムを準備できませんでした。アップロードフォルダに書き込めないか、サーバーが FTP の認証情報を必要としている可能性があります。"
+
+#. translators: %s: error message.
+#: includes/data.php:184
+#, php-format
+msgid "Could not download the data: %s"
+msgstr "データをダウンロードできませんでした: %s"
+
+#. translators: %d: HTTP status code.
+#: includes/data.php:189
+#, php-format
+msgid "Could not download the data (HTTP status %d)."
+msgstr "データをダウンロードできませんでした(HTTP ステータス %d)。"
+
+#. translators: %s: error message.
+#: includes/data.php:221
+#, php-format
+msgid "Could not extract the downloaded file: %s"
+msgstr "ダウンロードしたファイルを展開できませんでした: %s"
+
+#: includes/data.php:232
+msgid "The downloaded file does not contain postal code data."
+msgstr "ダウンロードしたファイルに、郵便番号データが含まれていません。"
+
+#. translators: %s: file name.
+#: includes/data.php:249
+#, php-format
+msgid "The file %s could not be read. The data was not updated."
+msgstr "ファイル %s を読み込めませんでした。データは更新されていません。"
+
+#: includes/data.php:252
+#: includes/data.php:267
+#: includes/data.php:273
+#: includes/data.php:279
+msgid "Could not save the data. The current data was not changed."
+msgstr "データを保存できませんでした。現在のデータは変更されていません。"
+
+#: includes/data.php:261
+msgid "The new data has far fewer records than the current data, so it was not applied."
+msgstr "新しいデータの件数が現在のデータより大幅に少ないため、反映しませんでした。"
+
+#: yubinbango-for-smf.php:122
 msgid "No matching address was found."
 msgstr "該当する住所が見つかりません。"
 
-#: yubinbango-for-smf.php:132
+#: yubinbango-for-smf.php:123
 msgid "Could not look up the address. Please enter it manually."
 msgstr "住所を取得できませんでした。お手数ですが、手入力してください。"
