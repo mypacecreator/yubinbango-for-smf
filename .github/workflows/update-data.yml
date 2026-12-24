@@ -1,0 +1,36 @@
+name: Update postal code data
+
+# Checks the upstream yubinbango-data repository and, when it has changed,
+# opens a pull request that replaces the bundled data. It never merges or releases.
+on:
+  schedule:
+    # Every Monday. Upstream is updated about once a month.
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # No third-party actions: the repository is cloned with git and the pull request is opened with gh.
+      - name: Check out this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --quiet "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+          git -C repo checkout --quiet main
+
+      - name: Update the data
+        working-directory: repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/update-data.sh

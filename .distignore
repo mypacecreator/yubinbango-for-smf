@@ -3,3 +3,4 @@
 .distignore
 bin
 phpcs.xml.dist
+.github
