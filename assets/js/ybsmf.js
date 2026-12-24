@@ -82,7 +82,7 @@
 			var url = config.dataUrl + prefix + '.json' +
 				( config.dataVersion ? '?ver=' + encodeURIComponent( config.dataVersion ) : '' );
 			cache[ prefix ] = window
-				.fetch( url, { credentials: 'omit' } )
+				.fetch( url, { credentials: 'same-origin' } )
 				.then( function ( response ) {
 					if ( 404 === response.status ) {
 						return {}; // No data file for this prefix: no such postal code.
