@@ -80,8 +80,13 @@ To update, go to Tools > YubinBango Data and press "Fetch the latest data". The 
 
 Check that the CSS classes are set on the controls, and that the postal code exists in the data. See the previous question to update the data.
 
+= The address is not filled in on a site protected by Basic authentication. =
+
+The data files are requested from the browser with the visitor's credentials, so Basic authentication works as long as the data is served from the same domain as the page (the default). If you serve `wp-content` (`WP_CONTENT_URL`) from a different domain, such as a CDN, and that domain is also protected by Basic authentication, the browser does not send the credentials and the lookup fails with a 401 error. Remove the authentication from that domain, or exclude the plugin's `data` folder and the `uploads/yubinbango-for-smf` folder from it.
+
 == Changelog ==
 
 = 0.1.0 =
 * Initial development version.
 * Added Tools > YubinBango Data to fetch the latest postal code data on demand.
+* Fixed the postal code lookup failing on sites protected by Basic authentication.

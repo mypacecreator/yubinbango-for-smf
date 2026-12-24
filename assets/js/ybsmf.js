@@ -72,24 +72,6 @@
 	}
 
 	/**
-	 * Whether a URL is on the current origin.
-	 *
-	 * Credentials are sent only to the same origin so that sites behind Basic
-	 * authentication can load the bundled data, while external data sources
-	 * never receive them.
-	 *
-	 * @param {string} url URL.
-	 * @return {boolean} True when same origin.
-	 */
-	function isSameOrigin( url ) {
-		try {
-			return new URL( url, window.location.href ).origin === window.location.origin;
-		} catch ( e ) {
-			return false;
-		}
-	}
-
-	/**
 	 * Load the data for the first 3 digits of a postal code.
 	 *
 	 * @param {string} prefix First 3 digits.
@@ -100,7 +82,7 @@
 			var url = config.dataUrl + prefix + '.json' +
 				( config.dataVersion ? '?ver=' + encodeURIComponent( config.dataVersion ) : '' );
 			cache[ prefix ] = window
-				.fetch( url, { credentials: isSameOrigin( url ) ? 'same-origin' : 'omit' } )
+				.fetch( url, { credentials: 'same-origin' } )
 				.then( function ( response ) {
 					if ( 404 === response.status ) {
 						return {}; // No data file for this prefix: no such postal code.
