@@ -73,8 +73,16 @@ msgid "Downloaded on: %s (UTC)"
 msgstr "取得日時: %s(UTC)"
 
 #: includes/admin.php:153
-msgid "The plugin ships with a snapshot of the postal code data. Changes such as municipal mergers are not reflected until the data is updated. You can fetch the latest data from the YubinBango project here."
-msgstr "このプラグインには、郵便番号データの「ある時点の写し」が同梱されています。市町村合併などの変更は、データを更新するまで反映されません。ここで、YubinBango プロジェクトの最新データを取得できます。"
+#. translators: %s: link to the YubinBango project
+#, php-format
+msgid "The plugin ships with a snapshot of the postal code data. Changes such as municipal mergers are not reflected until the data is updated. You can fetch the latest data from the %s here."
+msgstr "このプラグインには、郵便番号データの「ある時点の写し」が同梱されています。市町村合併などの変更は、データを更新するまで反映されません。ここで、%s の最新データを取得できます。"
+
+msgid "YubinBango project"
+msgstr "YubinBango プロジェクト"
+
+msgid "This plugin relies on the postal code data of the YubinBango project, an open source project. We are grateful to its contributors."
+msgstr "このプラグインは、オープンソースの郵便番号プロジェクト「YubinBango」のデータを活用しています。プロジェクトの関係者の皆さまに感謝いたします。"
 
 #: includes/admin.php:155
 msgid "When you press the button, this server downloads the data once from GitHub (github.com). No postal codes, visitor information or site URL are sent. Nothing is downloaded at any other time."

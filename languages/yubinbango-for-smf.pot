@@ -73,7 +73,15 @@ msgid "Downloaded on: %s (UTC)"
 msgstr ""
 
 #: includes/admin.php:153
-msgid "The plugin ships with a snapshot of the postal code data. Changes such as municipal mergers are not reflected until the data is updated. You can fetch the latest data from the YubinBango project here."
+#. translators: %s: link to the YubinBango project
+#, php-format
+msgid "The plugin ships with a snapshot of the postal code data. Changes such as municipal mergers are not reflected until the data is updated. You can fetch the latest data from the %s here."
+msgstr ""
+
+msgid "YubinBango project"
+msgstr ""
+
+msgid "This plugin relies on the postal code data of the YubinBango project, an open source project. We are grateful to its contributors."
 msgstr ""
 
 #: includes/admin.php:155
