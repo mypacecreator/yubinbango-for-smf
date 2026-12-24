@@ -79,27 +79,18 @@
 	 */
 	function loadData( prefix ) {
 		if ( ! cache[ prefix ] ) {
-			var url = config.dataUrl + prefix + ( 'jsonp' === config.format ? '.js' : '.json' );
+			var url = config.dataUrl + prefix + '.json' +
+				( config.dataVersion ? '?ver=' + encodeURIComponent( config.dataVersion ) : '' );
 			cache[ prefix ] = window
 				.fetch( url, { credentials: 'omit' } )
 				.then( function ( response ) {
 					if ( 404 === response.status ) {
-						return ''; // No data file for this prefix: no such postal code.
+						return {}; // No data file for this prefix: no such postal code.
 					}
 					if ( ! response.ok ) {
 						throw new Error( 'HTTP ' + response.status );
 					}
-					return response.text();
-				} )
-				.then( function ( text ) {
-					if ( '' === text ) {
-						return {};
-					}
-					// The JSONP file is parsed as text and never executed.
-					var json = 'jsonp' === config.format
-						? text.trim().replace( /^\$yubin\(/, '' ).replace( /\);?$/, '' )
-						: text;
-					return JSON.parse( json );
+					return response.json();
 				} )
 				.catch( function ( error ) {
 					delete cache[ prefix ];

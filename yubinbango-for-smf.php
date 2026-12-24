@@ -19,12 +19,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'YBSMF_VERSION', '0.1.0' );
+define( 'YBSMF_FILE', __FILE__ );
 define( 'YBSMF_URL', plugin_dir_url( __FILE__ ) );
 
-/**
- * Base URL of the YubinBango data on GitHub (used only when the data source is "github").
- */
-define( 'YBSMF_GITHUB_DATA_URL', 'https://yubinbango.github.io/yubinbango-data/data/' );
+require_once __DIR__ . '/includes/converter.php';
+require_once __DIR__ . '/includes/data.php';
+
+if ( is_admin() ) {
+	require_once __DIR__ . '/includes/admin.php';
+}
 
 /**
  * Load the bundled translations.
@@ -85,36 +88,24 @@ function ybsmf_enqueue_assets() {
  * @return array
  */
 function ybsmf_get_script_config() {
-	/**
-	 * Filters the data source: "bundled" (default, no external requests) or "github".
-	 *
-	 * @param string $source Data source.
-	 */
-	$source = apply_filters( 'ybsmf_data_source', 'bundled' );
-
-	if ( 'github' === $source ) {
-		$data_url = YBSMF_GITHUB_DATA_URL;
-		$format   = 'jsonp';
-	} else {
-		$data_url = YBSMF_URL . 'data/';
-		$format   = 'json';
-	}
+	// The downloaded data is used when it is newer than the bundled data.
+	$data = ybsmf_get_active_data();
 
 	return array(
-		'dataUrl'    => $data_url,
-		'format'     => $format,
+		'dataUrl'     => $data['url'],
+		'dataVersion' => $data['version'],
 		/**
 		 * Filters whether to overwrite address fields the visitor already filled in.
 		 *
 		 * @param bool $overwrite Default false.
 		 */
-		'overwrite'  => (bool) apply_filters( 'ybsmf_overwrite', false ),
+		'overwrite'   => (bool) apply_filters( 'ybsmf_overwrite', false ),
 		/**
 		 * Filters whether to remove parenthesized notes from the town name.
 		 *
 		 * @param bool $strip Default true.
 		 */
-		'stripNotes' => (bool) apply_filters( 'ybsmf_strip_notes', true ),
+		'stripNotes'  => (bool) apply_filters( 'ybsmf_strip_notes', true ),
 		/**
 		 * Filters the messages shown below the postal code field.
 		 *
@@ -125,7 +116,7 @@ function ybsmf_get_script_config() {
 		 *     @type string $error    Shown when the lookup fails.
 		 * }
 		 */
-		'strings'    => apply_filters(
+		'strings'     => apply_filters(
 			'ybsmf_messages',
 			array(
 				'notFound' => __( 'No matching address was found.', 'yubinbango-for-smf' ),

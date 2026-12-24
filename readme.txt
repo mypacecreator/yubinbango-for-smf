@@ -2,7 +2,7 @@
 Contributors: mypacecreator
 Tags: snow monkey forms, postal code, address, japan, yubinbango
 Requires at least: 6.0
-Tested up to: 6.8
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 0.1.0
 License: GPLv2 or later
@@ -15,6 +15,7 @@ Fills in the prefecture, city and town of a Snow Monkey Forms form from a Japane
 This is an add-on for Snow Monkey Forms. When a visitor enters a 7-digit postal code, the prefecture, city and town fields are filled in automatically.
 
 * No external requests by default. The postal code data is bundled with the plugin and served from your own site.
+* A button under Tools > YubinBango Data fetches the latest data when you want it (nothing is fetched automatically).
 * Accepts `1000001`, `100-0001` and full-width digits.
 * Works with text inputs and select boxes for the prefecture.
 * Loads its script and style only on pages that contain a Snow Monkey Forms form.
@@ -38,16 +39,19 @@ If the visitor types more text after an automatically filled value (for example 
 
 = Filters =
 
-* `ybsmf_data_source`: `bundled` (default) or `github`.
 * `ybsmf_overwrite`: set to `true` to overwrite values the visitor has already entered. Default `false`.
 * `ybsmf_strip_notes`: set to `false` to keep parenthesized notes in the town name. Default `true`.
 * `ybsmf_messages`: filters the messages shown below the postal code field (`notFound` and `error`).
 
+= Constants =
+
+* `YBSMF_UPSTREAM_ZIP_URL`: define this in `wp-config.php` to change the archive downloaded by the "Fetch the latest data" button (for example, to use a mirror or an archive of a specific commit). The archive must have the layout `<folder>/data/NNN.js`. The default is the `gh-pages` archive of the `yubinbango-data` repository on GitHub.
+
 = Third party services =
 
-By default this plugin makes no external requests.
+By default this plugin makes no external requests, and visitors' browsers never connect to any other site.
 
-If you set the `ybsmf_data_source` filter to `github`, the visitor's browser loads postal code data files from `https://yubinbango.github.io/yubinbango-data/` (GitHub Pages, operated by GitHub, Inc.). Only the first 3 digits of the postal code are part of the requested file name. The files are read as text data and are not executed as scripts. See the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) and the [yubinbango-data repository](https://github.com/yubinbango/yubinbango-data).
+The only external request is made when an administrator presses the "Fetch the latest data" button under Tools > YubinBango Data. Your server then downloads an archive of the YubinBango postal code data once from `https://github.com/yubinbango/yubinbango-data` (GitHub, operated by GitHub, Inc.; the download is redirected to `codeload.github.com`). The request does not include postal codes, visitor information or your site URL; its user agent is `YubinBango-for-SMF`. As with any request, your server's IP address is visible to GitHub. The downloaded files are read as data and are never executed as scripts. Nothing is downloaded at any other time. See the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) and the [yubinbango-data repository](https://github.com/yubinbango/yubinbango-data).
 
 = Data and licenses =
 
@@ -64,17 +68,20 @@ If you set the `ybsmf_data_source` filter to `github`, the visitor's browser loa
 
 = Does it send postal codes to another server? =
 
-Not by default. Everything is served from your own site.
+No. Postal codes are looked up in data stored on your own site. The only external request is the data download that an administrator starts with a button (see "Third party services").
 
 = What happens when postal codes change (for example, municipal mergers)? =
 
-The bundled data is a snapshot, so changes are not applied automatically. Until the data is updated, a renamed town may be filled in with its old name, and a newly created postal code shows "No matching address was found." (the form can still be submitted). Update the plugin when a release with updated data is available, switch the data source to `github` with the `ybsmf_data_source` filter to always use the latest upstream data, or rebuild the data yourself with `bin/build-data.php` from the GitHub repository (the script is not included in the distributed plugin package). Changes that have not yet reached the upstream YubinBango data (updated roughly monthly) are not applied by any of these methods.
+The bundled data is a snapshot, so changes are not applied automatically. Until the data is updated, a renamed town may be filled in with its old name, and a newly created postal code shows "No matching address was found." (the form can still be submitted).
+
+To update, go to Tools > YubinBango Data and press "Fetch the latest data". The downloaded data is stored in the uploads folder, survives plugin updates, and is used when it is newer than the bundled data. You can also update the plugin when a release with updated data is available. Changes that have not yet reached the upstream YubinBango data (updated roughly monthly) are not applied by either method.
 
 = The address is not filled in. =
 
-Check that the CSS classes are set on the controls, and that the postal code exists in the bundled data. The data is updated with plugin releases.
+Check that the CSS classes are set on the controls, and that the postal code exists in the data. See the previous question to update the data.
 
 == Changelog ==
 
 = 0.1.0 =
 * Initial development version.
+* Added Tools > YubinBango Data to fetch the latest postal code data on demand.
