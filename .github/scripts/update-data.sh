@@ -23,6 +23,22 @@ cd "$ROOT"
 
 meta() { php -r '$m = json_decode(file_get_contents($argv[1]), true); echo $m[$argv[2]];' "$1" "$2"; }
 
+# Close the open update pull request, if any. Used when there is nothing to update any more
+# (for example, upstream reverted the change that the pull request proposes).
+retire_stale_pr() {
+	local number
+	number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+	[ -n "$number" ] || return 0
+	if [ "${DRY_RUN:-0}" = "1" ]; then
+		echo "DRY_RUN: would close pull request #${number} because it is no longer needed."
+		return 0
+	fi
+	gh pr close "$number" --delete-branch --comment "The upstream data now matches the bundled data (or is not newer than it), so this pull request is no longer needed. Closed automatically.
+
+上流のデータが同梱データと同じ内容(または同梱データより古い状態)になったため、この PR は不要になりました。自動で閉じました。"
+	echo "Closed pull request #${number}."
+}
+
 old_commit="$(meta data/meta.json upstream_commit)"
 old_date="$(meta data/meta.json upstream_date)"
 old_records="$(meta data/meta.json records)"
@@ -34,10 +50,12 @@ new_date="$(git -C "$WORK_DIR/upstream" log -1 --format=%cs)"
 
 if [ "$new_commit" = "$old_commit" ]; then
 	echo "Already up to date (upstream ${new_date}, ${new_commit})."
+	retire_stale_pr
 	exit 0
 fi
 if [[ "$new_date" < "$old_date" ]]; then
 	echo "Upstream (${new_date}) is older than the bundled data (${old_date}). Nothing to do."
+	retire_stale_pr
 	exit 0
 fi
 
@@ -48,6 +66,7 @@ php bin/build-data.php "$WORK_DIR/upstream/data" --commit="$new_commit" --date="
 if git diff --quiet -- data ':!data/meta.json' && [ -z "$(git ls-files --others --exclude-standard data)" ]; then
 	echo "Upstream moved to ${new_commit}, but the postal code data is identical. No pull request."
 	git checkout -- data/meta.json
+	retire_stale_pr
 	exit 0
 fi
 
