@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       YubinBango for Snow Monkey Forms
  * Description:       Adds postal code to address auto-completion to Snow Monkey Forms, using YubinBango data.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            mypacecreator
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'YBSMF_VERSION', '0.1.0' );
+define( 'YBSMF_VERSION', '0.1.1' );
 define( 'YBSMF_FILE', __FILE__ );
 define( 'YBSMF_URL', plugin_dir_url( __FILE__ ) );
 
