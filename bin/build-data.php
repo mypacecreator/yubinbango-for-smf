@@ -69,17 +69,41 @@ if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) ( $options['date'] ?? '' ) 
 	exit( 1 );
 }
 
-$files   = 0;
+// Parse and validate every file first, so that nothing is written when one is broken.
+$sources = glob( $source . '/[0-9][0-9][0-9].js' );
+$parsed  = array();
 $records = 0;
-foreach ( glob( $source . '/[0-9][0-9][0-9].js' ) as $file ) {
-	$parsed = ybsmf_parse_jsonp( file_get_contents( $file ) );
-	if ( ! ybsmf_is_valid_records( $parsed ) ) {
+foreach ( $sources as $file ) {
+	$data = ybsmf_parse_jsonp( file_get_contents( $file ) );
+	if ( ! ybsmf_is_valid_records( $data ) ) {
 		fwrite( STDERR, 'Invalid file: ' . $file . "\n" );
 		exit( 1 );
 	}
-	file_put_contents( $dest . '/' . basename( $file, '.js' ) . '.json', ybsmf_encode_records( $parsed ) );
-	++$files;
-	$records += count( $parsed );
+	$parsed[ basename( $file, '.js' ) ] = $data;
+	$records                           += count( $data );
+}
+$files = count( $parsed );
+
+// Refuse a source that is much smaller than the current data (an upstream failure).
+$previous = is_readable( $dest . '/meta.json' ) ? json_decode( (string) file_get_contents( $dest . '/meta.json' ), true ) : null;
+if ( is_array( $previous ) && ! empty( $previous['records'] ) && $records < $previous['records'] * 0.9 ) {
+	fwrite( STDERR, "The source has far fewer records ({$records}) than the current data ({$previous['records']}). Nothing was written.\n" );
+	exit( 1 );
+}
+if ( 0 === $files ) {
+	fwrite( STDERR, "No data files were found in {$source}.\n" );
+	exit( 1 );
+}
+
+foreach ( $parsed as $prefix => $data ) {
+	file_put_contents( $dest . '/' . $prefix . '.json', ybsmf_encode_records( $data ) );
+}
+// Remove files for prefixes that no longer exist upstream.
+foreach ( glob( $dest . '/[0-9][0-9][0-9].json' ) as $file ) {
+	if ( ! isset( $parsed[ basename( $file, '.json' ) ] ) ) {
+		unlink( $file );
+		echo 'Removed ' . basename( $file ) . "\n";
+	}
 }
 
 $meta = ybsmf_build_meta( (string) $options['commit'], $options['date'], $files, $records );
